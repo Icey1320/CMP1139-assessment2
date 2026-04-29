@@ -28,6 +28,7 @@ class Appointment:
         print("Enter health notes: ")
         note = input()        
         self.notes.append(note)
+        print("")
 
     #---
     # getters
