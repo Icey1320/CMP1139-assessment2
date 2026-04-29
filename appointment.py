@@ -39,5 +39,19 @@ class Appointment:
     def get_notes(self):
         return self.notes
     
+class VaccinationAppointment(Appointment):
+    def __init__(self, decorated_appointment, vaccinations):
+        self._decorated_appointment = decorated_appointment
+        self.vaccinations = vaccinations
+
+    def attend_appointment(self):
+        return self._decorated_appointment.attend_appointment()
+
+class SurgeryAppointment(Appointment):
+    def __init__(self, decorated_appointment):
+        self._decorated_appointment = decorated_appointment
+
+    def attend_appointment(self):
+        return self._decorated_appointment.attend_appointment()
 # EOF
 #----

@@ -16,13 +16,16 @@ class Medication():
         self._observers = []
 
     def attach(self, observer):
-            self._observers.append(observer)
+        """adds the observer"""
+        self._observers.append(observer)
 
 
     def detach(self, observer):
+        """removes from the observer"""
         self._observers.remove(observer)
 
     def notify(self):
+        """notifies the observer"""
         for observer in self._observers:
             observer.update()
 
