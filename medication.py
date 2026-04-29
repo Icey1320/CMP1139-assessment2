@@ -13,6 +13,18 @@ class Medication():
         """
         self.name = name
         self.amountInStock = amount_in_stock
+        self._observers = []
+
+    def attach(self, observer):
+            self._observers.append(observer)
+
+
+    def detach(self, observer):
+        self._observers.remove(observer)
+
+    def notify(self):
+        for observer in self._observers:
+            observer.update()
 
     def restock(self, amount):
         """Adds the number of stocks
@@ -21,6 +33,7 @@ class Medication():
             amount (int): The amount to increase the stock by
         """
         self.amountInStock += amount
+        self.notify()
 
     
     def reduce_stock(self, amount):
@@ -30,6 +43,7 @@ class Medication():
             amount (int): the amount ot decrease the stock by
         """
         self.amountInStock -= amount
+        self.notify()
 
 
     def has_enough_stock(self, dosage):        

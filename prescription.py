@@ -35,6 +35,10 @@ class Prescription():
         
         self.prepare_or_wait_for_stock()
 
+    
+    def update(self):
+        self.prepare_or_wait_for_stock()
+
 
     def prepare_or_wait_for_stock(self):
         """ Checks if there is sufficient medication is stock to fulfill this prescription"""
@@ -64,6 +68,7 @@ class Prescription():
         """
         if self.status == PrescriptionStatus.READY_FOR_COLLECTION:
             self.status = PrescriptionStatus.COLLECTED
+            self.medication.detach(self)
             return True
         else:
             return False

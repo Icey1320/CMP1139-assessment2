@@ -88,6 +88,7 @@ class VeterinaryPractice:
             int:returns the prescription ID (the ID is list index)
         """
         prescription = pet.create_prescription(medication, dosage)
+        medication.attach(prescription)
         self.prescriptions.append(prescription)
 
         return len(self.prescriptions) - 1    

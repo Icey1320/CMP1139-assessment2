@@ -74,3 +74,21 @@ def test_prescription_with_stock():
     # collect the prescription
     globals_vp.collect_prescription(id)
     assert prescription.status == PrescriptionStatus.COLLECTED
+
+def test_prescrption_status_update():
+    pet = setup()
+
+    # create medication
+    globals_vp.stock_medication("med1", 3)
+    med = globals_vp.find_medication("med1")
+    assert med.name == "med1"
+
+    # creates a prescription where there isn't enough stock for it
+    id = globals_vp.create_prescription(pet, med, 5)
+    prescription = globals_vp.find_prescription(id)
+
+    assert prescription.status == PrescriptionStatus.OUT_OF_STOCK
+    
+    # change stock so there is enough for the prescription
+    globals_vp.stock_medication("med1", 2)
+    assert prescription.status == PrescriptionStatus.PREPARING_ORDER
