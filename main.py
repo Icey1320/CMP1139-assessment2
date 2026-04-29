@@ -6,7 +6,7 @@ The UI menu is displayed to the user until they choose to exit the application.
 """
 
 from appointment import Appointment
-from veterinary_practice import veterinary_practice
+from VeterinaryPractice import VeterinaryPractice
 
 class UserInterface:
     """
@@ -17,8 +17,8 @@ class UserInterface:
         """
         UserInterface's __init__
         
-        :param self
-        :param vp (veterinary_practice): The veterinary_practice this object is the user interface for.
+        Args:
+             vp (VeterinaryPractice): The veterinary practice associated with this user intereface
         """
         self.vp = vp
 
@@ -153,7 +153,9 @@ class UserInterface:
 
     def _enter_existing_owner(self):
         """ enter owner's name until an existing owner is found 
-            :return Owner
+
+        Returns:
+        owner(str): Owner 
         """
         owner = None
         while not owner:
@@ -164,7 +166,8 @@ class UserInterface:
     
     def _enter_details_to_find_existing_pet(self):
         """ find owner and then enter owner's name until an existing owner is found 
-            :return Pet
+        Returns:
+            pet(Pet): The name of the pet
         """
         owner = self._enter_existing_owner()
         
@@ -179,10 +182,10 @@ class UserInterface:
 #------------------------------
 
 if __name__ == "__main__":
-    ui = UserInterface(veterinary_practice())
-    keep_going = True
-    while keep_going:
-        keep_going = ui.menu()
+    ui = UserInterface(VeterinaryPractice())
+    KEEP_GOING = True
+    while KEEP_GOING:
+        KEEP_GOING = ui.menu()
 
 # EOF
 #-----

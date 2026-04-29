@@ -2,15 +2,14 @@
 """
 class Appointment:
     """
-    Stores the appointment details. Allows notes to be entered when the appointment is attended.
-    """
+    Stores the appointment details. Allows notes to be entered when the appointment is attended."""
 
     def __init__(self, pet, time):
-        """
-        Appointment constructor
+        """Initiazlie a new Appointment instance
         
-        :param pet (Pet): the pet the appointment is for
-        :param time (str): A string containing the date/time of the appointment
+        Args:
+            pet (Pet): the pet the appointment is for
+            time (str): A string containing the date/time of the appointment
         """
         self.pet = pet
         pet.add_appointment(self)
@@ -20,10 +19,7 @@ class Appointment:
         self.notes = []
 
     def attend_appointment(self):
-        """
-        Asks the user to enter the pet's weight and health notes.        
-        :param self
-        """
+        """Prompt the user to enter the pet's weight and health notes."""
 
         print("Enter pet weight: ")
         note = input()

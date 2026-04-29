@@ -5,32 +5,39 @@ contains the medication class
 
 class Medication():
     def __init__(self, name, amount_in_stock):
-        """
-        Medication __init__
+        """Initialize a medication instance
         
-        :param self
-        :param name (string): the name of the medication
-        :param amount_in_stock: how much of this medication is in stock
+        Args:
+            name (str): the name of the medication
+            amount_in_stock (int): how much of this medication is in stock
         """
         self.name = name
         self.amountInStock = amount_in_stock
 
     def restock(self, amount):
-        """        
-        :param self
-        :param amount (int): The amount to increase the stock by
+        """Adds the number of stocks
+
+        Args:
+            amount (int): The amount to increase the stock by
         """
         self.amountInStock += amount
 
     
     def reduce_stock(self, amount):
+        """Subtracts the number of stocks
+
+        Args:
+            amount (int): the amount ot decrease the stock by
+        """
         self.amountInStock -= amount
 
 
     def has_enough_stock(self, dosage):        
         """ Checks if there is enough stock for the given dosage.   
-        :param self
-        :param dosage (int): The dosage to be checked.
-        :returns True or False
+        Args:
+            dosage (int): The dosage to be checked.
+            
+        returns (bool):
+          True or False
         """
         return self.amountInStock >= dosage

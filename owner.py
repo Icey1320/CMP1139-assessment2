@@ -7,21 +7,20 @@ import utils
 class Owner:
     """ Owners have a name and a list of pets  """
     def __init__(self, name):
-        """ Owner's __init__    
-        Initializes an empty list of pets.    
-        :param self
-        :param name: Name of the owner 
+        """Initializes a new Owner instance with an empty list of pets
+        
+        Args
+        name (str): Name of the owner 
         """
         self.name = name
         self.pets = []
 
     def add_pet(self, name, species):
-        """
-        Creates a new pet for this owner.
+        """Creates a new pet and assign it to this owner
         
-        :param self
-        :param name: name of pet
-        :param species: species of pet
+        Args:
+            name (str): name of pet
+            species(str): species of pet
         """
         self.pets.append(Pet(name, self, species))
 
