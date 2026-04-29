@@ -37,6 +37,7 @@ class Prescription():
 
     
     def update(self):
+        """updates the prescription status"""
         self.prepare_or_wait_for_stock()
 
 
