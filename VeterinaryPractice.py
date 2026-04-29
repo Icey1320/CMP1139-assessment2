@@ -1,11 +1,11 @@
-""" veterinary_practice.py
-Contains the veterinary_practice class
+""" VeterinaryPractice.py
+Contains the VeterinaryPractice class
 """
 from medication import Medication
 from owner import Owner
 import utils
 
-class veterinary_practice:
+class VeterinaryPractice:
     """ Holds the data required for the Veterinary Practice application and allows:
         - pets to be registered
         - appointments for pets to be created and attended
@@ -16,7 +16,7 @@ class veterinary_practice:
     """
 
     def __init__(self):
-        """ initialise empty arrays to store the veterinary_practice data """
+        """ initialise empty arrays to store the VeterinaryPractice data """
         self.owners = []
         self.medications = []
         self.prescriptions = []
@@ -24,12 +24,12 @@ class veterinary_practice:
 
     def register_pet(self, pet_name, owner_name, species):
         """ Registers a pet with the vets. 
-            If the owner does not exist, a new owner is created.
+        If the owner does not exist, a new owner is created.
         
-        :param self
-        :param pet_name (string): The name of the pet
-        :param owner_name (string): The name of a new or existing owner
-        :param species (string): The pet's species
+        Args:
+            pet_name (str): The name of the pet
+            owner_name (str): The name of a new or existing owner
+            species (str): The pet's species
         """
         owner = self.find_owner(owner_name)
         if not owner:
@@ -45,10 +45,13 @@ class veterinary_practice:
         return len(self.appointments) - 1
 
     def attend_appointment(self, appointment_id):
-        """  Allows the appointment to be attended.
-        :param appointment_id (int): The list index of the appointment
+        """ Marks an appointment as attended and record any associatied notes
 
-        :returns The notes made during the appointment or an error message.
+        Args:
+            appointment_id (int): The list index of the appointment
+
+        Returns:
+            str: The notes made during the appointment or an error message if the operation fails
         """
         appointment = self.find_appointment(appointment_id)
         if appointment:
@@ -59,11 +62,12 @@ class veterinary_practice:
      
 
     def stock_medication(self, medication_name, amount):
-        """ Find the medication by the given name or, if it does not exist, creates the medication.
+        """ Retrive a medcation by name, or creates it if it does not already exist
             Updates the amount of mediation that is in stock.
             
-        :param medication_name: The name of the medication to be created/updated.
-        :param amount: The amount to increase the stock by.
+        Args:
+            medication_name(str): The name of the medication to be created/updated.
+            amount(int): The amount to increase the stock by.
         """
         medication = self.find_medication(medication_name)
         if medication: # medication exists
@@ -73,13 +77,15 @@ class veterinary_practice:
             self.medications.append(medication)
 
     def create_prescription(self, pet, medication, dosage):
-        """ Create a prescription for a pet.
+        """ Create a prescription for a given pet.
         
-        :param pet (Pet): The pet to create the prescription for
-        :param medication (Medication): The medication the prescription is for
-        :param dosage (int): The amount of medication to be given
+        Args:
+             pet (Pet): The pet receiving the prescription
+             medication (Medication): The medication to be prescribed
+             dosage (int): The amount of medication to administer
 
-        :returns the prescription ID (the ID is list index)
+        Returns:
+            int:returns the prescription ID (the ID is list index)
         """
         prescription = pet.create_prescription(medication, dosage)
         self.prescriptions.append(prescription)
@@ -89,12 +95,15 @@ class veterinary_practice:
     def prepare_prescription_for_collection(self, prescription_id):
         """ Attempts to change the prescription status from being prepared to ready for collection
         
-        :param prescription_id: The ID of the prescription to be prepared
-        :returns message (string)
+        Args:
+            prescription_id (int): The ID of the prescription to be prepared/updated.
+             
+        Returns:  
+            str: A message indicating the result of the operation.
         """
         prescription = self.find_prescription(prescription_id)
         if prescription:
-            if prescription.prepareForCollection():     
+            if prescription.prepare_for_collection():     
                 return "Prescription prepared"
             return "Prescription is not ready for preparation"
         else:
@@ -102,10 +111,13 @@ class veterinary_practice:
         
     
     def collect_prescription(self, prescription_id):
-        """ Attempts to change the prescription status from ready for collection to collected.
-        
-        :param prescription_id: The ID of the prescription to be collected
-        :returns message (string)
+        """ Updates a prescription's status from 'ready for collections' to 'collected'
+
+        Args:
+            prescription_id: The ID of the prescription to be collected
+
+        Returns:
+            str: A message indicating the result of the operation
         """
         prescription = self.find_prescription(prescription_id)
         if prescription:
