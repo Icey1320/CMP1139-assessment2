@@ -38,20 +38,52 @@ class Appointment:
     
     def get_notes(self):
         return self.notes
+
+    def add_notes(self, note):
+        return self.notes.append(note)
+
+class AppointmentDecorator(Appointment):
+
+    """Base class for the decorator class"""
+    def get_notes(self):
+        return self._decorated_appointment.get_notes()
+
+    def add_notes(self, note):
+        return self._decorated_appointment.add_notes(note)
+
     
-class VaccinationAppointment(Appointment):
-    def __init__(self, decorated_appointment, vaccinations):
+class VaccinationAppointment(AppointmentDecorator):
+    """ """
+    def __init__(self, decorated_appointment):
+        """ Initiazlie a new Vaccination Appointment
+        
+        Args:
+            _decorated_appointment: Contains the an appointment or sub class of appointment instance.
+        """
         self._decorated_appointment = decorated_appointment
-        self.vaccinations = vaccinations
 
     def attend_appointment(self):
-        return self._decorated_appointment.attend_appointment()
+        """Prompt the user to enter which vaccinations to give."""
+        self._decorated_appointment.attend_appointment()
 
-class SurgeryAppointment(Appointment):
+        print("Give a list of vaccinations you want to do(example: vaccine1 vaccine2): ")
+        vaccinations = input()
+        self.add_notes(f"vaccination = {vaccinations}")
+
+
+class SurgeryAppointment(AppointmentDecorator):
     def __init__(self, decorated_appointment):
         self._decorated_appointment = decorated_appointment
 
     def attend_appointment(self):
-        return self._decorated_appointment.attend_appointment()
+        """Prompt the user to enter the Surgery notes."""
+        self._decorated_appointment.attend_appointment()
+
+        print("Enter surgery notes: ")
+
+        surgery_notes = input()
+        self.add_notes(f"surgery notes = {surgery_notes}")
+
+        
 # EOF
 #----

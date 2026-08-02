@@ -85,19 +85,19 @@ class UserInterface:
         print("Enter appointment date and time (any string is accepted):")
         time = input()
 
-        print("Do you want to book appointment for: \n1.vaccination \n2.surgery \n3.checkup  ")
-        appointment_type = int(input("enter your choice"))
+        appointment = Appointment(pet, time)
 
-        if appointment_type == 3:
-            appointment = Appointment(pet, time)
-        elif appointment_type == 1:
-            print("Give a list of vaccinations you want to do(example: vaccine1 vaccine2): ")
-            vaccinations = str.split(input(), " ")
+        will_vaccinate = input("Will a vaccination be given?: (y/n)")
+        if will_vaccinate == "y":
+
+            appointment = VaccinationAppointment(appointment)
             
-            appointment = VaccinationAppointment(Appointment(pet, time), vaccinations)
 
-        elif appointment_type == 2:
-            appointment = SurgeryAppointment(Appointment(pet, time))
+        will_surgery = input("Will a surgery be done?: (y/n)")
+        if will_surgery == "y":
+
+            appointment = SurgeryAppointment(appointment)
+
 
 
         # add the appointment to the vet's list
